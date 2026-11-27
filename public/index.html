@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>RoadToFest · Planificador de Festival</title>
+  
+  <!-- Tipografías de Figma: Anton e Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Estilos visuales del proyecto -->
+  <link rel="stylesheet" href="./src/estilos.css">
+</head>
+<body>
+
+  <!-- Contenedor móvil con proporción oficial (440px) -->
+  <div class="contenedor-movil">
+
+    <!-- =======================================================================
+         PANTALLA 1: ACCESO · ROADTOFEST (Login)
+         ======================================================================= -->
+    <section id="pantalla-1" class="pantalla-vista activa">
+      <!-- Barra de Estado -->
+      <div class="barra-estado-dispositivo">
+        <span>9:41</span>
+        <div class="iconos-conexion">
+          <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L12 22l7.03-4.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z"/></svg>
+          <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4z"/></svg>
+          <div style="width:20px; height:10px; border:1px solid white; border-radius:2px; padding:1px; display:flex;">
+            <div style="width:100%; height:100%; background:white; border-radius:1px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Póster de Bienvenida -->
+      <div style="background-color:#ff2a85; display:flex; flex-direction:column; padding-top:16px; width:100%; overflow:hidden;">
+        <div style="display:flex; justify-content:space-between; padding:0 24px; font-size:10px; font-weight:800; color:#000; letter-spacing:1px;">
+          <span>TU FESTIVAL. TUS REGLAS.</span>
+          <span>SANTIAGO / CL</span>
+        </div>
+        
+        <h1 class="fuente-anton" style="font-size:62px; text-align:center; color:#ffe600; line-height:1.1; margin:8px 0 0 0;">
+          RoadToFest
+        </h1>
+
+        <!-- Imagen del Cartel del Festival -->
+        <div style="width:100%; height:236px; overflow:hidden; position:relative; margin-top:4px;">
+          <img src="./assets/festival_poster.jpeg" 
+               alt="Ilustración festivalera" 
+               style="width:100%; height:100%; object-fit:cover; pointer-events:none;" 
+               onerror="this.src='./assets/sombr.jpeg'" />
+        </div>
+      </div>
+
+      <!-- Franja Damero (Cuadros Blanco y Negro) -->
+      <div class="franja-damero">
+        <div class="fila-damero fila-1">
+          <div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
+          <div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
+          <div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
+          <div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
+        </div>
+        <div class="fila-damero fila-2">
+          <div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
+          <div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
+          <div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
+          <div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
+        </div>
+      </div>
+
+      <!-- Formulario de Acceso -->
+      <div style="padding:24px; display:flex; flex-direction:column; gap:18px; width:100%; flex:1;">
+        <div>
+          <h2 class="fuente-anton" style="font-size:28px; color:#fff; line-height:1.15; margin:0 0 6px 0;">
+            TU PRIMER HEADLINER ERES TÚ.
+          </h2>
+          <p style="color:#b8b8b8; font-size:13px; line-height:1.4; margin:0;">
+            Elige tus artistas. Encuentra tu ruta. Que no se te escape ningún temazo.
+          </p>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <!-- Campo Email -->
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <label style="font-size:12px; font-weight:600; color:#fff;">Email</label>
+            <div style="background:#1c1c1c; border:2px solid #363636; height:52px; padding:0 14px; display:flex; align-items:center; justify-content:space-between;">
+              <input type="email" value="tu@email.com" 
+                     style="background:transparent; border:none; color:#b8b8b8; font-size:14px; outline:none; width:100%; font-family:'Inter';" />
+              <svg width="18" height="18" fill="none" stroke="#888" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+          </div>
+
+          <!-- Campo Contraseña -->
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <label style="font-size:12px; font-weight:600; color:#fff;">Contraseña</label>
+            <div style="background:#1c1c1c; border:2px solid #363636; height:52px; padding:0 14px; display:flex; align-items:center; justify-content:space-between;">
+              <input type="password" value="miclavefest" 
+                     style="background:transparent; border:none; color:#b8b8b8; font-size:14px; outline:none; width:100%; font-family:'Inter';" />
+              <svg width="18" height="18" fill="none" stroke="#888" stroke-width="2" viewBox="0 0 24 24"><path d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/></svg>
+            </div>
+          </div>
+
+          <a href="#" style="color:#f3a8d1; font-size:12px; text-decoration:underline; text-align:right;">¿Olvidaste tu contraseña?</a>
+
+          <!-- Botón de Ingreso Principal -->
+          <button id="btn-login-ingresar" type="button" 
+                  class="btn-accion btn-amarillo" 
+                  style="height:56px; padding:0 18px; width:100%; margin-top:6px;">
+            <span style="font-size:19px;">INGRESAR AL FESTIVAL</span>
+            <span style="font-size:22px;">↗</span>
+          </button>
+        </div>
+
+        <!-- Separador -->
+        <div style="display:flex; align-items:center; gap:12px; margin:4px 0;">
+          <div style="flex:1; height:1px; background:#363636;"></div>
+          <span style="color:#b8b8b8; font-size:11px;">o entra a tu ritmo</span>
+          <div style="flex:1; height:1px; background:#363636;"></div>
+        </div>
+
+        <!-- Acceso Rápido con Google -->
+        <button id="btn-login-google" type="button" 
+                class="btn-accion btn-blanco" 
+                style="height:52px; padding:0 18px; width:100%; justify-content:center; gap:10px;">
+          <span style="font-family:'Inter'; font-weight:800; font-size:21px;">G</span>
+          <span style="font-family:'Anton'; font-size:18px;">GOOGLE</span>
+        </button>
+
+        <div style="display:flex; justify-content:center; gap:5px; font-size:12px; margin-top:6px;">
+          <span style="color:#fff;">¿Primera vez por aquí?</span>
+          <a href="#" style="color:#ffe600; font-weight:700; text-decoration:underline;">Crea tu cuenta</a>
+        </div>
+      </div>
+
+      <footer class="barra-inicio-inferior">
+        <div class="indicador-home"></div>
+      </footer>
+    </section>
+
+    <!-- =======================================================================
+         PANTALLA 2: HORARIOS Y ARTISTAS (Panel Principal)
+         ======================================================================= -->
+    <section id="pantalla-2" class="pantalla-vista">
+      <!-- Barra de Estado -->
+      <div class="barra-estado-dispositivo">
+        <span>9:41</span>
+        <div class="iconos-conexion">
+          <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L12 22l7.03-4.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z"/></svg>
+          <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4z"/></svg>
+          <div style="width:20px; height:10px; border:1px solid white; border-radius:2px; padding:1px; display:flex;">
+            <div style="width:100%; height:100%; background:white; border-radius:1px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cabecera -->
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 24px 14px 24px;">
+        <button id="btn-volver-p1" 
+                style="background:#1c1c1c; border:none; border-radius:100px; padding:6px 14px; display:flex; align-items:center; gap:5px; cursor:pointer;">
+          <span style="color:#b8b8b8; font-size:12px;">←</span>
+          <span class="fuente-anton" style="color:#b8b8b8; font-size:12px;">VOLVER</span>
+        </button>
+
+        <div style="display:flex; flex-direction:column; align-items:flex-end;">
+          <span class="fuente-anton" style="font-size:24px; color:#fff; line-height:1;">RoadToFest</span>
+          <span style="font-size:10px; color:#b8b8b8; letter-spacing:1px; font-weight:600;">ARMA TU FESTIVAL / 01</span>
+        </div>
+
+        <div style="width:38px; height:38px; border-radius:50%; background:#ff3b81; border:2px solid #000; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:12px; color:#fff;">
+          VA
+        </div>
+      </div>
+
+      <!-- Título y Selección de Día -->
+      <div style="padding:4px 24px 14px 24px; display:flex; flex-direction:column; gap:10px;">
+        <h2 class="fuente-anton" style="font-size:36px; color:#fff; line-height:1.05; margin:0;">
+          TUS PREFERENCIAS.
+        </h2>
+        <p style="color:#b8b8b8; font-size:12px; margin:0;">
+          Elige tus artistas y ajusta tu afinidad antes de optimizar la ruta.
+        </p>
+
+        <!-- Selector Desplegable Interactivo de Días -->
+        <div style="display:flex; align-items:center; gap:12px; margin-top:2px;">
+          <div class="contenedor-dropdown-dia">
+            <button id="btn-dropdown-dia" type="button" class="btn-dropdown-dia">
+              <span id="texto-dia-activo" class="fuente-anton" style="font-size:19px; color:#000;">VIERNES</span>
+              <span style="font-size:12px; color:#000;">▼</span>
+            </button>
+            <div id="menu-dropdown-dias" class="menu-desplegable-dias oculto">
+              <div class="opcion-dia" data-dia="VIERNES" style="background:#faff00; font-weight:bold;">
+                <span>VIERNES</span>
+                <span style="font-size:12px;">★</span>
+              </div>
+              <div class="opcion-dia" data-dia="SÁBADO">
+                <span>SÁBADO</span>
+                <span style="font-size:12px;">★</span>
+              </div>
+              <div class="opcion-dia" data-dia="DOMINGO">
+                <span>DOMINGO</span>
+                <span style="font-size:12px;">★</span>
+              </div>
+            </div>
+          </div>
+          <span class="fuente-anton" style="color:#b8b8b8; font-size:13px; letter-spacing:0.5px;">SÁBADO / DOMINGO</span>
+        </div>
+        <p style="color:#888; font-size:11px; margin:0;">Selecciona el día para alternar el cartel de conciertos</p>
+      </div>
+
+      <!-- Buscador -->
+      <div style="padding:0 24px 16px 24px;">
+        <div style="background:#1c1c1c; border:1px solid #363636; height:48px; border-radius:12px; padding:0 16px; display:flex; align-items:center; gap:10px;">
+          <svg width="18" height="18" fill="none" stroke="#666" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="input-buscar" type="text" placeholder="Buscar artista del cartel..." 
+                 style="background:transparent; border:none; outline:none; color:#fff; font-size:14px; width:100%; font-family:'Inter';" />
+        </div>
+      </div>
+
+      <!-- Sección Rosada: Programación por Escenarios -->
+      <div style="background-color:#ff3b81; padding:18px; display:flex; flex-direction:column; gap:14px; width:100%;">
+        <!-- Conmutador Grilla / Timeline -->
+        <div style="border:2px solid #000; height:44px; display:flex; background:#fff; overflow:hidden;">
+          <button id="btn-tab-grilla" 
+                  class="fuente-anton" 
+                  style="width:145px; background:#000; color:#faff00; border:none; font-size:15px; cursor:pointer;">
+            GRILLA LOLLA
+          </button>
+          <button id="btn-tab-timeline" 
+                  class="fuente-anton" 
+                  style="flex:1; background:#fff; color:#000; border:none; font-size:14px; cursor:pointer;">
+            TIMELINE POR ESCENARIO
+          </button>
+        </div>
+
+        <!-- Grilla de los 4 Escenarios -->
+        <div id="bloque-grilla" style="width:100%;">
+          <div id="contenedor-grilla-escenarios" class="grilla-4-escenarios">
+            <!-- Se carga dinámicamente -->
+          </div>
+          <p style="font-size:10px; color:#000; font-weight:600; margin-top:8px;">
+            ♥ En tu selección · Haz clic en un artista para agregarlo o quitarlo
+          </p>
+        </div>
+
+        <!-- Vista Alternativa: Timeline -->
+        <div id="bloque-timeline" class="oculto" style="width:100%;">
+          <div style="display:flex; justify-content:space-between; align-items:center; color:#000; margin-bottom:8px;">
+            <span class="fuente-anton" style="font-size:14px;">ASÍ SE VE TU TIMELINE</span>
+            <span style="font-size:10px; font-weight:700;">17:00–23:30</span>
+          </div>
+          <div id="contenedor-timeline-escenarios" style="display:flex; flex-direction:column; width:100%;">
+            <!-- Tracks de tiempo -->
+          </div>
+          <p style="font-size:10px; color:#000; margin-top:6px;">
+            ♥ Artistas seleccionados · Haz clic sobre cualquier bloque
+          </p>
+        </div>
+      </div>
+
+      <!-- Franja Damero -->
+      <div class="franja-damero">
+        <div class="fila-damero fila-1">
+          <div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
+          <div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
+          <div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
+          <div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
+        </div>
+        <div class="fila-damero fila-2">
+          <div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
+          <div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
+          <div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
+          <div class="celda"></div><div class="celda"></div><div class="celda"></div><div class="celda"></div>
+        </div>
+      </div>
+
+      <!-- Sección: Mis Artistas Seleccionados -->
+      <div style="background-color:#ff3b81; padding:24px; display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; color:#000;">
+          <div>
+            <h3 class="fuente-anton" style="font-size:24px; line-height:1; margin:0;">MIS ARTISTAS SELECCIONADOS</h3>
+            <p style="font-size:11px; margin:4px 0 0 0;">Ajusta afinidad y prioridad antes de optimizar</p>
+          </div>
+          <div id="conteo-badge" 
+               style="width:32px; height:32px; background:#faff00; border:2px solid #000; display:flex; align-items:center; justify-content:center; font-family:'Inter'; font-weight:800; font-size:14px; color:#000;">
+            03
+          </div>
+        </div>
+
+        <!-- Lista de tarjetas con foto, slider y botones -->
+        <div id="lista-artistas-seleccionados" style="display:flex; flex-direction:column; width:100%;">
+          <!-- Se carga dinámicamente -->
+        </div>
+      </div>
+
+      <!-- Selector y Botón para Generar y Optimizar -->
+      <div style="background-color:#0d0d0d; padding:18px 24px 20px 24px; display:flex; flex-direction:column; gap:10px;">
+        <!-- Selector Modo de Algoritmo -->
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="fuente-anton" style="font-size:12px; color:#faff00; letter-spacing:0.5px;">ALGORITMO A EJECUTAR</span>
+            <span id="badge-modo-p2" style="font-size:9px; background:#faff00; color:#000; padding:2px 6px; font-weight:800; border:1px solid #000;">RECOCIDO SIMULADO</span>
+          </div>
+          <div class="selector-algoritmo-wrap">
+            <button id="btn-modo-recocido-p2" type="button" class="btn-selector-algoritmo activo">
+              RECOCIDO SIMULADO
+            </button>
+            <button id="btn-modo-greedy-p2" type="button" class="btn-selector-algoritmo">
+              GREEDY (VORAZ)
+            </button>
+          </div>
+        </div>
+
+        <p id="resumen-seleccion-abajo" style="font-size:11px; color:#b8b8b8; text-align:center; margin:0;">
+          3 artistas seleccionados · Viernes
+        </p>
+
+        <button id="btn-generar-rutas" type="button" 
+                class="btn-accion btn-verde-neon" 
+                style="height:60px; padding:0 18px; justify-content:center; gap:10px; width:100%;">
+          <span style="font-size:22px;">⚡</span>
+          <div style="display:flex; flex-direction:column; align-items:center; line-height:1.1;">
+            <span style="font-size:18px;">GENERAR Y OPTIMIZAR</span>
+            <span style="font-size:18px;">RUTAS</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Barra de Navegación Inferior -->
+      <nav class="navegacion-inferior">
+        <div id="nav-btn-horarios" class="item-navegacion activo">
+          <div class="indicador-nav activo">
+            <svg width="20" height="20" fill="none" stroke="#000" stroke-width="2" viewBox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          </div>
+          <span class="texto-nav">HORARIOS</span>
+        </div>
+
+        <div id="nav-btn-ruta" class="item-navegacion">
+          <div class="indicador-nav">
+            <svg width="20" height="20" fill="none" stroke="#b8b8b8" stroke-width="2" viewBox="0 0 24 24"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+          </div>
+          <span class="texto-nav">RUTA</span>
+        </div>
+
+        <div id="nav-btn-entradas" class="item-navegacion">
+          <div class="indicador-nav">
+            <svg width="20" height="20" fill="none" stroke="#b8b8b8" stroke-width="2" viewBox="0 0 24 24"><path d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
+          </div>
+          <span class="texto-nav">ENTRADAS</span>
+        </div>
+      </nav>
+
+      <footer class="barra-inicio-inferior">
+        <div class="indicador-home"></div>
+      </footer>
+    </section>
+
+    <!-- =======================================================================
+         PANTALLA 3: RUTA E ITINERARIO OPTIMIZADO (Resultado / Formulario)
+         ======================================================================= -->
+    <section id="pantalla-3" class="pantalla-vista">
+      <!-- Barra de Estado -->
+      <div class="barra-estado-dispositivo">
+        <span>9:41</span>
+        <div class="iconos-conexion">
+          <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L12 22l7.03-4.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z"/></svg>
+          <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4z"/></svg>
+          <div style="width:20px; height:10px; border:1px solid white; border-radius:2px; padding:1px; display:flex;">
+            <div style="width:100%; height:100%; background:white; border-radius:1px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cabecera -->
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 24px 14px 24px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button id="btn-volver-p2" 
+                  style="background:#1c1c1c; border:none; border-radius:100px; padding:6px 12px; display:flex; align-items:center; gap:4px; cursor:pointer;">
+            <span style="color:#b8b8b8; font-size:11px;">←</span>
+            <span class="fuente-anton" style="color:#b8b8b8; font-size:11px;">HORARIOS</span>
+          </button>
+          <div style="display:flex; flex-direction:column;">
+            <span class="fuente-anton" style="font-size:22px; color:#fff; line-height:1;">ROADTOFEST</span>
+            <span style="font-size:10px; color:#b8b8b8; letter-spacing:1px; font-weight:600;">TU RUTA OPTIMIZADA / 02</span>
+          </div>
+        </div>
+
+        <div style="width:38px; height:38px; border-radius:50%; background:#f3a8d1; border:2px solid #000; display:flex; align-items:center; justify-content:center; font-family:'Inter'; font-weight:800; font-size:12px; color:#000;">
+          VA
+        </div>
+      </div>
+
+      <!-- Cabecera del Recorrido -->
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:4px 24px 14px 24px;">
+        <h2 class="fuente-anton" style="font-size:33px; color:#fff; margin:0;">SIGUE EL RITMO.</h2>
+        <div style="transform:rotate(-4deg); background:#ff2a85; padding:5px 10px;">
+          <span class="fuente-anton" style="font-size:13px; color:#000;">RUTA LISTA ↗</span>
+        </div>
+      </div>
+
+      <!-- Mapa Ilustrativo del Parque O'Higgins -->
+      <div class="lienzo-mapa-parque">
+        <!-- Base de senderos y áreas verdes vectorizadas de Figma -->
+        <svg style="position:absolute; inset:0; width:100%; height:100%;" viewBox="0 0 440 490" preserveAspectRatio="none">
+          <!-- Senderos (#EDE6CD) -->
+          <path d="M0 65L180 0H215L0 103V65ZM0 390L440 190V221L0 420V390ZM70 0H94L270 490H243L70 0ZM385 0H410L260 490H235L385 0ZM0 282L440 65V84L0 303V282ZM0 465H440V490H0V465Z" fill="#EDE6CD"/>
+          <!-- Pelouses (#A6C68D) -->
+          <path d="M108.089 50.5978L209.628 0L279.504 39.9457L241.29 137.147L149.578 173.098L108.089 50.5978ZM0 412.772L105.906 370.163L129.926 440.734L28.3871 490L0 412.772ZM325.36 364.837L417.072 307.582L440 408.777L374.491 451.386L325.36 364.837Z" fill="#A6C68D"/>
+        </svg>
+
+        <!-- Etiqueta del Día y Plano -->
+        <div style="position:absolute; top:16px; left:18px; background:#ffe600; border:2px solid #000; padding:8px 10px; z-index:20;">
+          <span id="etiqueta-mapa-dia" class="fuente-anton" style="font-size:16px; color:#000;">VIERNES · PARQUE O'HIGGINS</span>
+        </div>
+
+        <!-- Ruta peatonal -->
+        <svg id="svg-ruta-mapa" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:15;" viewBox="0 0 440 440" preserveAspectRatio="none"></svg>
+
+        <!-- Marcadores de escenarios -->
+        <div id="marcador-E1" class="marcador-escenario" style="left:79px; top:141px;">
+          <div class="circulo-marcador">1</div>
+          <div class="etiqueta-marcador">CENCO MALLS ★</div>
+        </div>
+        <div id="marcador-E2" class="marcador-escenario" style="left:287px; top:204px;">
+          <div class="circulo-marcador">2</div>
+          <div class="etiqueta-marcador">BANCO DE CHILE ★</div>
+        </div>
+        <div id="marcador-E3" class="marcador-escenario" style="left:91px; top:367px;">
+          <div class="circulo-marcador">3</div>
+          <div class="etiqueta-marcador">ALTERNATIVE</div>
+        </div>
+        <div id="marcador-E4" class="marcador-escenario" style="left:200px; top:85px;">
+          <div class="circulo-marcador">4</div>
+          <div class="etiqueta-marcador">PERRY'S</div>
+        </div>
+
+        <!-- Puntos de Interés -->
+        <div class="distintivo-poi" style="left:218px; top:96px;">🍺 Beer Garden</div>
+        <div class="distintivo-poi" style="left:233px; top:283px;">🛋️ Lolla Lounge</div>
+        <div class="distintivo-poi" style="left:17px; top:268px;">💧 Hidratación</div>
+        <div class="distintivo-poi" style="left:171px; top:415px;">🚪 Accesos</div>
+
+        <!-- Tiempo de Caminata -->
+        <div style="position:absolute; right:14px; top:16px; background:#fff; border:2px solid #000; padding:6px 9px; display:flex; align-items:center; gap:5px; z-index:25; box-shadow: var(--sombra-dura-sm);">
+          <span style="font-size:12px;">🚶</span>
+          <span id="etiqueta-caminata-mapa" style="font-weight:800; font-size:12px; color:#000;">0 min</span>
+        </div>
+
+        <!-- Leyenda -->
+        <div style="position:absolute; bottom:12px; left:18px; background:rgba(0,0,0,0.75); border:1px solid #333; padding:4px 8px; border-radius:4px; font-size:9px; display:flex; align-items:center; gap:8px; z-index:20;">
+          <span class="fuente-anton" style="color:#ff2a85;">● EN TU RUTA</span>
+          <span style="color:#666;">·</span>
+          <span class="fuente-anton" style="color:#b8b8b8;">● SIN SHOWS ELEGIDOS</span>
+        </div>
+      </div>
+
+      <!-- Panel de Itinerario -->
+      <div style="background:#0d0d0d; padding:18px 24px 24px 24px; display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; justify-content:center;">
+          <div style="width:46px; height:4px; background:#b8b8b8; border-radius:4px;"></div>
+        </div>
+
+        <div>
+          <h3 class="fuente-anton" style="font-size:28px; color:#fff; line-height:1; margin:0;">TU MEJOR SECUENCIA</h3>
+          <p id="resumen-favoritos-excluidos" style="color:#f3a8d1; font-size:11px; margin:4px 0 0 0;">2 favoritos incluidos · 1 excluido por cruce</p>
+        </div>
+
+        <!-- Selector de algoritmo -->
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="fuente-anton" style="font-size:12px; color:#faff00; letter-spacing:0.5px;">MODO DE CÁLCULO</span>
+            <span style="font-size:9px; color:#b8b8b8;">CAMBIO INMEDIATO</span>
+          </div>
+          <div class="selector-algoritmo-wrap">
+            <button id="btn-conmutar-recocido" type="button" class="btn-selector-algoritmo activo">
+              RECOCIDO SIMULADO
+            </button>
+            <button id="btn-conmutar-greedy" type="button" class="btn-selector-algoritmo">
+              GREEDY (VORAZ)
+            </button>
+          </div>
+        </div>
+
+        <!-- Resultado del algoritmo ejecutado -->
+        <div id="caja-info-algoritmo" style="background:#faff00; border:2px solid #000; padding:14px; display:flex; flex-direction:column; gap:6px; box-shadow: var(--sombra-dura-sm);">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span id="dot-algoritmo" style="width:12px; height:12px; border-radius:50%; background:#000;"></span>
+              <p id="titulo-algoritmo-ejecutado" class="fuente-anton" style="font-size:16px; color:#000; margin:0;">RECOCIDO SIMULADO</p>
+            </div>
+            <div style="background:#000; padding:3px 8px; border-radius:100px;">
+              <span id="badge-factible" class="fuente-anton" style="font-size:10px; color:#faff00;">SIN CHOQUES</span>
+            </div>
+          </div>
+          <p id="desc-algoritmo-ejecutado" style="font-size:12px; color:#000; margin:0; line-height:1.4;"></p>
+        </div>
+
+        <!-- Tarjetas de Métricas -->
+        <div style="display:flex; gap:8px;">
+          <div style="flex:1; background:#faff00; border:2px solid #000; padding:12px; display:flex; flex-direction:column; gap:4px;">
+            <p style="font-size:9px; font-weight:700; color:#000; margin:0;">Puntaje de tu ruta</p>
+            <div style="display:flex; align-items:baseline; gap:3px;">
+              <span id="kpi-sat" class="fuente-anton" style="font-size:28px; color:#000;">0</span>
+              <span style="font-size:10px; color:#000;">pts</span>
+            </div>
+          </div>
+          <div style="width:110px; background:#00b4d8; border:2px solid #000; padding:12px; display:flex; flex-direction:column; gap:4px;">
+            <p style="font-size:9px; font-weight:700; color:#000; margin:0;">Caminata</p>
+            <div style="display:flex; align-items:baseline; gap:3px;">
+              <span id="kpi-cam" class="fuente-anton" style="font-size:28px; color:#000;">0</span>
+              <span style="font-size:10px; color:#000;">min</span>
+            </div>
+          </div>
+          <div style="width:100px; background:#bef7c2; border:2px solid #000; padding:12px; display:flex; flex-direction:column; gap:4px;">
+            <p style="font-size:9px; font-weight:700; color:#000; margin:0;">Shows</p>
+            <div style="display:flex; align-items:baseline; gap:3px;">
+              <span id="kpi-shows" class="fuente-anton" style="font-size:28px; color:#000;">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Encabezado de la secuencia -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+          <span id="resumen-secuencia-titulo" class="fuente-anton" style="font-size:24px; color:#fff;">TU RUTA</span>
+          <span id="subtitulo-secuencia-horas" style="font-size:11px; color:#b8b8b8;">--:-- → --:--</span>
+        </div>
+
+        <!-- Lista cronológica con conciertos y caminatas -->
+        <div id="contenedor-cronograma-secuencia" style="display:flex; flex-direction:column; gap:8px;"></div>
+
+        <!-- Artistas que quedaron fuera -->
+        <div id="contenedor-excluidos"></div>
+
+        <!-- Detalles técnicos (desplegables) -->
+        <details class="desplegable-tecnico">
+          <summary>COMPARAR GREEDY Y RECOCIDO</summary>
+          <div id="contenedor-comparacion" class="contenido-desplegable"></div>
+        </details>
+
+        <details class="desplegable-tecnico">
+          <summary>VER CÁLCULO DEL PUNTAJE</summary>
+          <div id="contenedor-detalle-calculo" class="contenido-desplegable"></div>
+        </details>
+
+        <details class="desplegable-tecnico">
+          <summary>VER DATOS DEL ALGORITMO</summary>
+          <div class="contenido-desplegable">
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; text-align:center;">
+              <div style="background:#222; padding:7px 3px; border:1px solid #333;"><strong id="indicador-tiempo" style="display:block; color:#bef7c2; font-family:'Anton'; font-size:18px;">0</strong><span style="font-size:8px; color:#b8b8b8;">TIEMPO</span></div>
+              <div style="background:#222; padding:7px 3px; border:1px solid #333;"><strong id="indicador-iteraciones" style="display:block; color:#faff00; font-family:'Anton'; font-size:18px;">0</strong><span style="font-size:8px; color:#b8b8b8;">ITERACIONES</span></div>
+              <div style="background:#222; padding:7px 3px; border:1px solid #333;"><strong id="indicador-evaluaciones" style="display:block; color:#00b4d8; font-family:'Anton'; font-size:18px;">0</strong><span style="font-size:8px; color:#b8b8b8;">EVALUACIONES</span></div>
+              <div style="background:#222; padding:7px 3px; border:1px solid #333;"><strong id="indicador-aceptados" style="display:block; color:#bef7c2; font-family:'Anton'; font-size:18px;">0</strong><span style="font-size:8px; color:#b8b8b8;">MOV. ACEPTADOS</span></div>
+              <div style="background:#222; padding:7px 3px; border:1px solid #333;"><strong id="indicador-empeoramientos" style="display:block; color:#ff2a85; font-family:'Anton'; font-size:18px;">0</strong><span style="font-size:8px; color:#b8b8b8;">PEORES ACEPTADOS</span></div>
+              <div style="background:#222; padding:7px 3px; border:1px solid #333;"><strong id="indicador-temperatura" style="display:block; color:#ff2a85; font-family:'Anton'; font-size:18px;">0</strong><span style="font-size:8px; color:#b8b8b8;">TEMP. FINAL</span></div>
+            </div>
+            <div id="contenedor-proceso" style="margin-top:8px;"></div>
+          </div>
+        </details>
+
+        <p style="color:#666; font-size:10px; margin:4px 0 0 0;">Horarios y escenarios de ejemplo · No oficiales.</p>
+
+        <!-- Botón Guardar Itinerario -->
+        <button id="btn-guardar-agenda" type="button" 
+                class="btn-accion btn-amarillo" 
+                style="height:56px; padding:0 18px; margin-top:8px;">
+          <span style="font-size:19px;">GUARDAR MI ITINERARIO</span>
+          <span style="font-size:22px;">🔖</span>
+        </button>
+      </div>
+
+      <!-- Barra de Navegación Inferior -->
+      <nav class="navegacion-inferior">
+        <div class="item-navegacion" onclick="window.app.cambiarPantalla('pantalla-2')">
+          <div class="indicador-nav">
+            <svg width="20" height="20" fill="none" stroke="#b8b8b8" stroke-width="2" viewBox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          </div>
+          <span class="texto-nav">HORARIOS</span>
+        </div>
+
+        <div class="item-navegacion activo">
+          <div class="indicador-nav activo">
+            <svg width="20" height="20" fill="none" stroke="#000" stroke-width="2" viewBox="0 0 24 24"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+          </div>
+          <span class="texto-nav">RUTA</span>
+        </div>
+
+        <div class="item-navegacion" onclick="alert('Sección Entradas · Preventa 2 disponible')">
+          <div class="indicador-nav">
+            <svg width="20" height="20" fill="none" stroke="#b8b8b8" stroke-width="2" viewBox="0 0 24 24"><path d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
+          </div>
+          <span class="texto-nav">ENTRADAS</span>
+        </div>
+      </nav>
+
+      <footer class="barra-inicio-inferior">
+        <div class="indicador-home"></div>
+      </footer>
+    </section>
+
+  </div>
+
+  <!-- Controlador Lógico Principal -->
+  <script src="./src/datosFestival.js"></script>
+  <script src="./src/evaluador.js"></script>
+  <script src="./src/algoritmoGreedy.js"></script>
+  <script src="./src/recocidoSimulado.js"></script>
+  <script src="./src/app.js"></script>
+</body>
+</html>

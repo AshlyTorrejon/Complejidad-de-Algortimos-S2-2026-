@@ -1,0 +1,21 @@
+# Dependencias y logs
+node_modules/
+*.log
+npm-debug.log*
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml
+
+# Android: rutas locales y compilados (Capacitor regenera public/ con `npm run sync`)
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+*.apk
+*.aab
+

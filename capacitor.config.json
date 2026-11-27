@@ -1,0 +1,13 @@
+{
+  "appId": "cl.ucen.roadtofest",
+  "appName": "RoadToFest",
+  "webDir": "public",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#0d0d0d",
+    "overrideUserAgent": "RoadToFest/1.0"
+  }
+}
